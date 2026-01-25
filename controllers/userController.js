@@ -1,5 +1,5 @@
 // In-memory storage for demo purposes
-let users = [
+let user_list = [
   { id: 1, name: 'John Doe', email: 'john@example.com' },
   { id: 2, name: 'Jane Smith', email: 'jane@example.com' }
 ];
@@ -7,8 +7,8 @@ let users = [
 export const getUsers = (req, res) => {
   res.status(200).json({
     success: true,
-    count: users.length,
-    data: users
+    count: user_list.length,
+    data: user_list
   });
 };
 
@@ -25,12 +25,12 @@ export const createUser = (req, res) => {
 
   // Create new user
   const newUser = {
-    id: users.length + 1,
+    id: user_list.length + 1,
     name,
     email
   };
 
-  users.push(newUser);
+  user_list.push(newUser);
 
   res.status(201).json({
     success: true,
