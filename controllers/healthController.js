@@ -1,7 +1,7 @@
 export const getHealth = (req, res) => {
   res.status(200).json({
-    status: 'OK',
-    message: 'Server is healthy',
+    status: 'DOWN',
+    message: 'Server is down',
     timestamp: new Date().toISOString()
   });
 };
